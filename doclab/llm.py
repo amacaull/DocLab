@@ -44,12 +44,18 @@ class LLM:
             raise RuntimeError(f"{conf['key_env']} is not set (put it in .env)")
         return OpenAI(base_url=conf["base_url"], api_key=key)
 
-    def complete(self, prompt: str, system: str | None = None) -> Completion:
+    def complete(
+        self, prompt: str, system: str | None = None, think: bool | None = None
+    ) -> Completion:
+        """think: None = model default, False = no reasoning, True = reasoning on."""
         messages = [{"role": "system", "content": system}] if system else []
         messages.append({"role": "user", "content": prompt})
+        extra = {}
+        if think is not None:
+            extra["reasoning_effort"] = "medium" if think else "none"
         start = time.perf_counter()
         resp = self.client.chat.completions.create(
-            model=self.model, messages=messages, temperature=self.temperature
+            model=self.model, messages=messages, temperature=self.temperature, **extra
         )
         latency = time.perf_counter() - start
         usage = resp.usage

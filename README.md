@@ -23,6 +23,8 @@ echo 'GROQ_API_KEY=...' > .env           # hosted judge (free tier)
 ```bash
 uv run python -m doclab.ask --model qwen3.5:9b "How do I convert a model to a dict in Pydantic v2?"
 uv run python -m doclab.ask --provider groq --model openai/gpt-oss-120b "..."
+uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b   # closed book vs oracle context
+uv run python -m doclab.pilot summary
 ```
 
 ## Layout
