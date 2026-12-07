@@ -43,3 +43,14 @@ def test_every_evidence_is_in_its_source_file():
 def test_wilson_interval():
     lo, hi = wilson(10, 20)
     assert lo < 0.5 < hi and 0.27 < lo < 0.30
+
+
+def test_deprecation_mentions_are_not_forbidden():
+    answer = "Use `model_dump_json()`. The old `.json()` method is deprecated."
+    assert evalset.score(q(), answer).correct
+    assert not evalset.score(q(), "Call `m.json()` to get a string.").correct
+
+
+def test_forbidden_api_in_code_still_counts():
+    answer = "The `.json()` method is deprecated.\n```python\nm.json()\nm.model_dump_json()\n```"
+    assert not evalset.score(q(), answer).correct

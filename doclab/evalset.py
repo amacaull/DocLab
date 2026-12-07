@@ -55,7 +55,29 @@ def evidence_found(q: Question, corpus: Path = CORPUS) -> bool:
     return normalize(q.evidence) in normalize((corpus / q.source_file).read_text())
 
 
+# A prose sentence with one of these cues talks about the old API instead of recommending it.
+NEGATION = re.compile(
+    r"deprecat|removed|replac|instead of|no longer|older|earlier|legacy|previous|obsolete"
+    r"|should not be used|\bv1\b",
+    re.IGNORECASE,
+)
+CODE_BLOCK = re.compile(r"(```.*?```)", re.DOTALL)
+
+
+def without_negations(answer: str) -> str:
+    """Drop prose sentences that mention an API only to say it is outdated; keep code blocks."""
+    kept = []
+    for part in CODE_BLOCK.split(answer):
+        if part.startswith("```"):
+            kept.append(part)
+            continue
+        sentences = re.split(r"(?<=[.!?])\s+|\n", part)
+        kept.extend(s for s in sentences if not NEGATION.search(s))
+    return "\n".join(kept)
+
+
 def score(q: Question, answer: str) -> Score:
     missing = [p for p in q.must_contain if not re.search(p, answer)]
-    forbidden = [p for p in q.must_not_contain if re.search(p, answer)]
+    recommended = without_negations(answer)
+    forbidden = [p for p in q.must_not_contain if re.search(p, recommended)]
     return Score(correct=not missing and not forbidden, missing=missing, forbidden=forbidden)
