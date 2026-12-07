@@ -1,1 +1,37 @@
 # DocLab
+
+Measuring RAG systems and agents that answer questions from versioned technical documentation.
+
+The failure mode under study: **a correct answer for the wrong version** (e.g. `model.dict()` for a
+Pydantic v2 user, who should call `model.model_dump()`). Every system is measured on three axes:
+correctness, cost (tokens) and latency.
+
+- Tuning corpus: Pydantic v1 → v2
+- Held-out corpus: LangChain 0.3 → 1.0 (added at the end, nothing retuned)
+
+## Setup
+
+```bash
+uv sync
+uv run scripts/fetch_corpus.py           # docs -> corpus/<library>/<version>/, commits pinned in corpus.lock.json
+ollama pull qwen3.5:9b                   # local generator
+echo 'GROQ_API_KEY=...' > .env           # hosted judge (free tier)
+```
+
+## Usage
+
+```bash
+uv run python -m doclab.ask --model qwen3.5:9b "How do I convert a model to a dict in Pydantic v2?"
+uv run python -m doclab.ask --provider groq --model openai/gpt-oss-120b "..."
+```
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `corpus.toml` | Documentation sources (repo, ref, paths) |
+| `corpus.lock.json` | Exact commit of each source |
+| `doclab/` | Library code (LLM client, later retrieval, harness) |
+| `eval/` | Hand-labelled questions |
+| `scripts/` | One-off scripts (corpus download) |
+| `corpus/`, `runs/` | Generated, not versioned |

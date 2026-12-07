@@ -1,0 +1,34 @@
+# Documentation sources. `scripts/fetch_corpus.py` downloads them into
+# corpus/<library>/<version>/ and records the exact commit in corpus/manifest.json.
+
+[[source]]
+library = "pydantic"
+version = "1"
+repo = "pydantic/pydantic"
+ref = "1.10.X-fixes"
+paths = ["docs"]
+include = [".md", ".py"]
+
+[[source]]
+library = "pydantic"
+version = "2"
+repo = "pydantic/pydantic"
+ref = "v2.14.4"
+paths = ["docs"]
+include = [".md", ".py"]
+
+[[source]]
+library = "langchain"
+version = "0.3"
+repo = "langchain-ai/langchain"
+ref = "v0.3"
+paths = ["docs/docs/concepts", "docs/docs/how_to", "docs/docs/tutorials", "docs/docs/versions"]
+include = [".md", ".mdx", ".ipynb"]
+
+[[source]]
+library = "langchain"
+version = "1"
+repo = "langchain-ai/docs"
+ref = "main"
+paths = ["src/oss/langchain", "src/oss/python/migrate", "src/oss/python/releases"]
+include = [".md", ".mdx"]

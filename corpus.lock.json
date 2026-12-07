@@ -1,0 +1,26 @@
+{
+  "pydantic/1": {
+    "repo": "pydantic/pydantic",
+    "ref": "1.10.X-fixes",
+    "commit": "63bb6f491de4de90d1caee8a6bc58294c7f6fbef",
+    "files": 177
+  },
+  "pydantic/2": {
+    "repo": "pydantic/pydantic",
+    "ref": "v2.14.4",
+    "commit": "1642a816171707dd8c58da6fff8061a59348402c",
+    "files": 95
+  },
+  "langchain/0.3": {
+    "repo": "langchain-ai/langchain",
+    "ref": "v0.3",
+    "commit": "9971fd8caafcfddddc94492cdecb02ce67b82da6",
+    "files": 216
+  },
+  "langchain/1": {
+    "repo": "langchain-ai/docs",
+    "ref": "main",
+    "commit": "077d08954148b586a082661cfb24e31b9bd71685",
+    "files": 88
+  }
+}
