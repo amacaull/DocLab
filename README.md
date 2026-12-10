@@ -27,6 +27,11 @@ uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b   # closed boo
 uv run python -m doclab.pilot summary
 ```
 
+## Results
+
+- [Palier 1 — Evaluation set and pilot](docs/palier1.md): on 98 hand-labelled questions, a recent
+  local model (qwen3.5:9b) answers 44% correctly closed book and 70% with the exact doc passage.
+
 ## Layout
 
 | Path | Content |
@@ -36,4 +41,5 @@ uv run python -m doclab.pilot summary
 | `doclab/` | Library code (LLM client, later retrieval, harness) |
 | `eval/` | Hand-labelled questions |
 | `scripts/` | One-off scripts (corpus download) |
+| `docs/` | Results, one page per palier |
 | `corpus/`, `runs/` | Generated, not versioned |
