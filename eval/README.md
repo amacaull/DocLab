@@ -11,7 +11,8 @@
  "source_file": "pydantic/2/docs/migration.md", "trap": "renamed"}
 ```
 
-- `version_stated`: whether the question names the version (if not, the latest version is expected).
+- `version`: the version the user is on (`1` or `2`); `version_stated`: whether the question names it
+  (if not, the latest version is expected).
 - `must_contain` / `must_not_contain`: regular expressions. An answer is correct if it matches all of
   the first and none of the second.
 - `evidence`: the exact passage of `corpus/<source_file>` that answers the question
@@ -26,7 +27,7 @@ API only to say it is deprecated is ignored, but a keyword can still be present 
 ## Hand labels
 
 `labels/<run>.jsonl`, one answer per line: `model`, `context`, `think`, `id`, `answer`, `label`,
-`reviewed`, `note`. They are the reference for the regex and, later, the LLM judge.
+`reviewed` (false until a review confirms or changes the label), `note`. They are the reference for the regex and, later, the LLM judge.
 
 Labelling rule: an answer is **correct** if its main recommendation (the code, when there is some)
 works with the asked version and nothing it states about the asked point would lead the user to the

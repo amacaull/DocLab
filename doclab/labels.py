@@ -3,6 +3,8 @@
 Usage:
   uv run python -m doclab.labels agreement [--file eval/labels/palier1.jsonl]
   uv run python -m doclab.labels review [--all]     # default: only disagreements with the regex
+
+A label is first proposed, then confirmed or changed during review (`reviewed` becomes true).
 """
 
 import argparse
@@ -68,7 +70,8 @@ def review(path: Path, everything: bool) -> None:
         )
         print(f"Q: {q.question}\nExpected: {q.expected}\n")
         print(textwrap.indent(r["answer"], "  | "))
-        print(f"\nregex: {regex} | label: {r['label']} (reviewed: {r['reviewed']}) | note: {r['note']}")
+        reviewed = "reviewed" if r["reviewed"] else "not reviewed"
+        print(f"\nregex: {regex} | label: {r['label']} ({reviewed}) | note: {r['note']}")
         key = input("> ").strip().lower()
         if key == "q":
             break

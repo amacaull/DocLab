@@ -6,8 +6,8 @@ Each model answers every question in each condition:
 Every answer is appended to runs/palier1.jsonl; `summary` rebuilds the table from that file.
 
 Usage:
-  uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b
-  uv run python -m doclab.pilot summary
+  uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b --tag 1.1
+  uv run python -m doclab.pilot summary [--by trap|version|version_stated]
 """
 
 import argparse
@@ -38,7 +38,7 @@ def prompt(q: evalset.Question, context: str) -> str:
     return q.question
 
 
-def run(models: list[str], contexts: list[str], thinks: list[str], out: Path) -> None:
+def run(models: list[str], contexts: list[str], thinks: list[str], out: Path, tag: str) -> None:
     questions = evalset.load()
     out.parent.mkdir(exist_ok=True)
     for model in models:
@@ -57,11 +57,13 @@ def run(models: list[str], contexts: list[str], thinks: list[str], out: Path) ->
                     ok += s.correct
                     record = {
                         "time": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                        "tag": tag,
                         "model": model,
                         "context": context,
                         "think": think,
                         "id": q.id,
                         "trap": q.trap,
+                        "version": q.version,
                         "version_stated": q.version_stated,
                         "correct": s.correct,
                         "missing": s.missing,
@@ -86,22 +88,29 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
-def summary(path: Path) -> str:
+def summary(path: Path, by: str | None = None) -> str:
+    """Regex score (rescored with the current patterns) per run tag, model, context and think."""
+    questions = {q.id: q for q in evalset.load()}
     groups = defaultdict(list)
     for line in path.read_text().splitlines():
         r = json.loads(line)
-        groups[(r["model"], r["context"], r["think"])].append(r)
+        r["correct"] = evalset.score(questions[r["id"]], r["answer"]).correct  # current scoring
+        split = str(r.get(by, "?")) if by else ""
+        groups[(r.get("tag", "1.1"), r["model"], r["context"], r["think"], split)].append(r)
     rows = [
-        "| model | context | think | correct | 95% CI | out tokens (mean) | latency p50 (s) |",
-        "|---|---|---|---|---|---|---|",
+        (
+            f"| tag | model | context | think | {by or ''} | correct | 95% CI | out tokens (mean) "
+            "| latency p50 (s) |"
+        ),
+        "|---|---|---|---|---|---|---|---|---|",
     ]
-    for (model, context, think), rs in sorted(groups.items()):
+    for (tag, model, context, think, split), rs in sorted(groups.items()):
         k, n = sum(r["correct"] for r in rs), len(rs)
         lo, hi = wilson(k, n)
         tokens = statistics.mean(r["completion_tokens"] for r in rs)
         p50 = statistics.median(r["latency_s"] for r in rs)
         rows.append(
-            f"| {model} | {context} | {think} | {k}/{n} | [{lo:.2f} ; {hi:.2f}] "
+            f"| {tag} | {model} | {context} | {think} | {split} | {k}/{n} | [{lo:.2f} ; {hi:.2f}] "
             f"| {tokens:.0f} | {p50:.1f} |"
         )
     return "\n".join(rows)
@@ -115,15 +124,17 @@ def main() -> None:
     r.add_argument("--contexts", nargs="+", default=["none", "oracle"])
     r.add_argument("--think", nargs="+", default=["off", "on"])
     r.add_argument("--out", type=Path, default=RUNS)
+    r.add_argument("--tag", required=True, help="run label, e.g. 1.3")
     s = sub.add_parser("summary")
     s.add_argument("--file", type=Path, default=RUNS)
+    s.add_argument("--by", choices=["trap", "version", "version_stated"])
     args = parser.parse_args()
 
     if args.cmd == "run":
-        run(args.models, args.contexts, args.think, args.out)
+        run(args.models, args.contexts, args.think, args.out, args.tag)
         print(summary(args.out))
     else:
-        print(summary(args.file))
+        print(summary(args.file, args.by))
 
 
 if __name__ == "__main__":
