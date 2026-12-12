@@ -1,0 +1,48 @@
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-016", "label": true, "note": "no mention of the conversion if the decimal part is 0"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-017", "label": false, "note": "no BaseModel"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-020", "label": false, "note": "'/' missing"}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-016", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-017", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-020", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-016", "label": true, "note": "no mention of .o"}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-017", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "on", "id": "pyd-020", "label": false, "note": "'/' missing"}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-016", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-017", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "on", "id": "pyd-020", "label": true, "note": ""}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-001", "label": false, "note": "v1 method"}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-003", "label": false, "note": "the answer contain \"model_config\" not __config__"}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-010", "label": false, "note": ""}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-012", "label": true, "note": "", "first": false}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-015", "label": false, "note": ""}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-016", "label": true, "note": "no mention of the .0 conversion"}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-017", "label": true, "note": "argument not in the right orer tho"}
+{"model": "llama3.1:8b", "context": "none", "think": "off", "id": "pyd-020", "label": false, "note": "'/' missing"}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-001", "label": false, "note": "v1 method"}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-003", "label": true, "note": ""}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-010", "label": true, "note": "", "first": false}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-012", "label": true, "note": ""}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-015", "label": false, "note": ""}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-016", "label": true, "note": ""}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-017", "label": true, "note": ""}
+{"model": "llama3.1:8b", "context": "oracle", "think": "off", "id": "pyd-020", "label": true, "note": ""}
