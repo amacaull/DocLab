@@ -15,7 +15,7 @@ import numpy as np
 
 from doclab.chunk import Chunk, chunk_corpus
 
-MODEL = "Alibaba-NLP/gte-modernbert-base"
+MODEL = "nomic-ai/modernbert-embed-base"
 INDEX_DIR = Path(__file__).resolve().parent.parent / "runs" / "index"
 
 # Text some models expect in front of queries and documents (see each model card).
