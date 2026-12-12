@@ -1,0 +1,76 @@
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-016", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-017", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-020", "label": false, "note": "'/' missing"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-023", "label": false, "note": "All false, the response does not match anything wth the right answer"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-025", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-026", "label": false, "note": "the response has some right element bu not use well"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-027", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-039", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-040", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-041", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-042", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-043", "label": false, "note": "no mention of the right answer"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-046", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-047", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-048", "label": false, "note": "no mention of the right answer"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-051", "label": false, "note": "totaly false"}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-052", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-053", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-056", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-057", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-062", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-063", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-065", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-066", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-074", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-075", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-083", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-088", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-089", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-091", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-092", "label": false, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-093", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "none", "think": "off", "id": "pyd-095", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-001", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-003", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-010", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-012", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-015", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-016", "label": true, "note": "More accurate than the answer in the fistr question"}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-017", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-020", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-023", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-025", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-026", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-027", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-039", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-040", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-041", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-042", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-043", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-046", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-047", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-048", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-051", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-052", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-053", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-056", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-057", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-062", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-063", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-065", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-066", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-074", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-075", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-083", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-088", "label": true, "note": "", "first": false}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-089", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-091", "label": false, "note": "@validator not @field_validator"}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-092", "label": true, "note": ""}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-093", "label": false, "note": "\"serialization\" not mention"}
+{"model": "qwen3.5:9b", "context": "oracle", "think": "off", "id": "pyd-095", "label": true, "note": ""}

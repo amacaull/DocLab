@@ -44,4 +44,10 @@ features, extra options or side remarks go in `note`, not in the label.
 ```bash
 uv run python -m doclab.labels agreement   # regex vs labels
 uv run python -m doclab.labels review      # walk through the disagreements, relabel
+uv run python -m doclab.labels blind --split test       # second annotator, sees no other verdict
+uv run python -m doclab.labels adjudicate --split test  # inter-annotator agreement, then settle
 ```
+
+Second labels live in `labels/blind/`. Adjudication writes the settled label into the main file and
+keeps the first label in the blind row (`first`), so the inter-annotator agreement stays
+reproducible.

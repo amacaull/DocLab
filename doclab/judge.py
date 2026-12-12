@@ -21,6 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from doclab import evalset, labels
+from doclab.labels import kappa, split_of
 from doclab.llm import LLM, PROVIDERS
 from doclab.pilot import wilson
 
@@ -97,11 +98,6 @@ def parse(text: str) -> tuple[bool | None, str]:
     return verdict == "correct", str(data.get("reason", ""))
 
 
-def split_of(question_id: str) -> str:
-    """Deterministic split by question, so both contexts of a question stay together."""
-    return "test" if int(hashlib.sha1(question_id.encode()).hexdigest(), 16) % 3 == 0 else "dev"
-
-
 def labelled(split: str) -> list[dict]:
     rows = []
     for path in LABEL_FILES:
@@ -154,18 +150,6 @@ def run(judge_model: str, split: str, out: Path, provider: str = "groq", client=
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
         if n % 20 == 0:
             print(f"  {n}/{len(todo)}")
-
-
-def kappa(pairs: list[tuple[bool, bool]]) -> float:
-    """Cohen's kappa between two binary raters."""
-    n = len(pairs)
-    if n == 0:
-        return 0.0
-    observed = sum(a == b for a, b in pairs) / n
-    pa = sum(a for a, _ in pairs) / n
-    pb = sum(b for _, b in pairs) / n
-    expected = pa * pb + (1 - pa) * (1 - pb)
-    return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
 
 
 def answer_sha(r: dict) -> str:
