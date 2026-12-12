@@ -25,6 +25,8 @@ uv run python -m doclab.ask --model qwen3.5:9b "How do I convert a model to a di
 uv run python -m doclab.ask --provider groq --model openai/gpt-oss-120b "..."
 uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b   # closed book vs oracle context
 uv run python -m doclab.pilot summary
+uv run python -m doclab.judge run --model openai/gpt-oss-120b --split dev   # LLM judge vs hand labels
+uv run python -m doclab.judge report
 ```
 
 ## Results

@@ -29,9 +29,17 @@ API only to say it is deprecated is ignored, but a keyword can still be present 
 `labels/<run>.jsonl`, one answer per line: `model`, `context`, `think`, `id`, `answer`, `label`,
 `reviewed` (false until a review confirms or changes the label), `note`. They are the reference for the regex and, later, the LLM judge.
 
-Labelling rule: an answer is **correct** if its main recommendation (the code, when there is some)
-works with the asked version and nothing it states about the asked point would lead the user to the
-other version's API or behaviour. Errors outside the asked point go in `note`, not in the label.
+Labelling rule (the judge prompt follows the same rule): find the asked point, then the answer's
+main recommendation (its code when there is some, otherwise the approach it recommends). The answer
+is **correct** if
+1. the main recommendation works with the asked version: the imports, classes, decorators,
+   parameters and methods it uses for the asked point exist in that version and are used as that
+   version expects;
+2. nothing it states about the asked point leads to another version's API or behaviour, or to
+   another library (recommending a deprecated API of the other version counts, even if it runs).
+
+It is wrong if its text and code contradict each other on the asked point. Mistakes on other
+features, extra options or side remarks go in `note`, not in the label.
 
 ```bash
 uv run python -m doclab.labels agreement   # regex vs labels

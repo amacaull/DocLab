@@ -13,6 +13,10 @@ from openai import OpenAI
 PROVIDERS = {
     "ollama": {"base_url": "http://localhost:11434/v1", "key_env": None},
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
+    "gemini": {
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "key_env": "GEMINI_API_KEY",
+    },
 }
 
 
@@ -42,17 +46,25 @@ class LLM:
         key = os.environ.get(conf["key_env"]) if conf["key_env"] else "ollama"
         if not key:
             raise RuntimeError(f"{conf['key_env']} is not set (put it in .env)")
-        return OpenAI(base_url=conf["base_url"], api_key=key)
+        # hosted free tiers rate-limit: let the client back off and retry on 429
+        return OpenAI(base_url=conf["base_url"], api_key=key, max_retries=8)
 
     def complete(
-        self, prompt: str, system: str | None = None, think: bool | None = None
+        self,
+        prompt: str,
+        system: str | None = None,
+        think: bool | None = None,
+        json_output: bool = False,
     ) -> Completion:
-        """think: None = model default, False = no reasoning, True = reasoning on."""
+        """think: None = model default, False = no reasoning, True = reasoning on.
+        json_output: ask the provider for a JSON object."""
         messages = [{"role": "system", "content": system}] if system else []
         messages.append({"role": "user", "content": prompt})
         extra = {}
         if think is not None:
             extra["reasoning_effort"] = "medium" if think else "none"
+        if json_output:
+            extra["response_format"] = {"type": "json_object"}
         start = time.perf_counter()
         resp = self.client.chat.completions.create(
             model=self.model, messages=messages, temperature=self.temperature, **extra
