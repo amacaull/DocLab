@@ -27,15 +27,23 @@ uv run python -m doclab.pilot run --models qwen3.5:9b llama3.1:8b   # closed boo
 uv run python -m doclab.pilot summary
 uv run python -m doclab.judge run --model openai/gpt-oss-120b --split dev   # LLM judge vs hand labels (diagnostic)
 uv run python -m doclab.judge report
+uv run python -m doclab.embed search "How do I forbid extra fields?"   # top-5 chunks
+uv run python -m doclab.recall                                          # recall@k, no LLM
+uv run python -m doclab.rag run --k 5                                   # RAG answers + traces
+uv run python -m doclab.rag summary
 ```
 
 ## Results
 
 - [Palier 1 — Evaluation set and pilot](docs/palier1.md): on 98 hand-labelled questions, a recent
-  local model (qwen3.5:9b) answers 44% correctly closed book and 70% with the exact doc passage.
+  local model (qwen3.5:9b) answers 49% correctly closed book and 87% with the exact doc passage
+  (rescored with the current patterns; 44% and 70% at the time).
 - [Palier 2 — Can an LLM judge replace the hand labels?](docs/palier2.md): no. Validated against
   blind, adjudicated labels, a 120B judge agrees on 85% (two annotators agree on 85% too), the
   regex on 94%; the regex stays the correctness metric.
+- [Palier 3 — A baseline RAG](docs/palier3.md): 76% correct with 5 retrieved chunks. Retrieval is
+  the bottleneck (20 of 24 errors happen when the right passage is not retrieved) and it ignores
+  the version: v1 questions get mostly v2 chunks. Cost: 10× the prompt tokens, 2.4× the latency.
 
 ## Layout
 
@@ -43,7 +51,7 @@ uv run python -m doclab.judge report
 |---|---|
 | `corpus.toml` | Documentation sources (repo, ref, paths) |
 | `corpus.lock.json` | Exact commit of each source |
-| `doclab/` | Library code (LLM client, later retrieval, harness) |
+| `doclab/` | Library code: LLM client, eval harness, chunking, embeddings, retrieval, RAG |
 | `eval/` | Hand-labelled questions |
 | `scripts/` | One-off scripts (corpus download) |
 | `docs/` | Results, one page per palier |
