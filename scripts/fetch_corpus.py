@@ -3,7 +3,7 @@
 The exact commits are pinned in corpus.lock.json (versioned), so the corpus can be rebuilt
 identically. Use --update to move each source to the current head of its ref.
 
-Usage: uv run scripts/fetch_corpus.py [--update]
+Usage: uv run scripts/fetch_corpus.py [--update] [--library pydantic]
 """
 
 import argparse
@@ -57,11 +57,14 @@ def main() -> int:
     parser.add_argument(
         "--update", action="store_true", help="ignore the lock, take each ref's head"
     )
+    parser.add_argument("--library", help="fetch only this library (the lock keeps the others)")
     args = parser.parse_args()
 
     sources = tomllib.loads((ROOT / "corpus.toml").read_text())["source"]
+    if args.library:
+        sources = [s for s in sources if s["library"] == args.library]
     lock = json.loads(LOCK.read_text()) if LOCK.exists() and not args.update else {}
-    new_lock = {}
+    new_lock = dict(lock)
     for source in sources:
         key = f"{source['library']}/{source['version']}"
         pinned = lock.get(key, {})
