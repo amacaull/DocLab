@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Cache corpus
+        id: corpus
+        uses: actions/cache@v4
+        with:
+          path: corpus/pydantic
+          key: corpus-pydantic-${{ hashFiles('corpus.lock.json') }}
+
+      - name: Fetch corpus (pinned commits)
+        if: steps.corpus.outputs.cache-hit != 'true'
+        run: uv run scripts/fetch_corpus.py --library pydantic
+
+      - name: Unit tests
+        run: uv run pytest -q
+
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('eval/recall_baseline.json') }}
+
+      - name: Cache index
+        uses: actions/cache@v4
+        with:
+          path: runs/index
+          key: index-${{ hashFiles('corpus.lock.json', 'doclab/chunk.py', 'doclab/embed.py', 'eval/recall_baseline.json') }}
+
+      - name: Retrieval gate (recall@5, no LLM)
+        run: uv run python -m doclab.recall --check | tee -a "$GITHUB_STEP_SUMMARY"

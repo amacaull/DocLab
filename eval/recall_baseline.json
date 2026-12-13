@@ -1,0 +1,7 @@
+{
+  "model": "nomic-ai/modernbert-embed-base",
+  "k": 5,
+  "hits": 49,
+  "tolerance": 2,
+  "note": "recall@5 on the 98 questions, measured 2026-12-12 (palier 3.3). Raise it on purpose when a change improves retrieval."
+}

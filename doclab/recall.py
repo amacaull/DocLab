@@ -1,11 +1,13 @@
 """Retrieval quality: does the search find the chunk that holds each question's evidence?
 
-Usage: uv run python -m doclab.recall [--model NAME]
+Usage: uv run python -m doclab.recall [--model NAME] [--check]
 Per-question results are appended to runs/palier3.jsonl.
+--check compares recall@k with eval/recall_baseline.json and exits 1 below it (used by the CI).
 """
 
 import argparse
 import json
+import sys
 import time
 
 import numpy as np
@@ -16,6 +18,7 @@ from doclab.embed import MODEL, PREFIXES, embed_chunks
 from doclab.pilot import wilson
 
 RUNS = evalset.ROOT / "runs" / "palier3.jsonl"
+BASELINE = evalset.ROOT / "eval" / "recall_baseline.json"
 KS = (1, 5, 10)
 
 
@@ -82,10 +85,26 @@ def report(rows: list[dict], label: str) -> str:
     return "\n".join(lines)
 
 
+def check(rows: list[dict], baseline: dict) -> tuple[bool, str]:
+    """Pass if recall@k has not dropped more than `tolerance` questions below the baseline."""
+    k, floor = baseline["k"], baseline["hits"] - baseline["tolerance"]
+    hits = sum(r["rank"] is not None and r["rank"] <= k for r in rows)
+    ok = hits >= floor
+    verdict = "PASS" if ok else "FAIL"
+    return (
+        ok,
+        f"{verdict}: recall@{k} = {hits}/{len(rows)} (baseline {baseline['hits']}, floor {floor})",
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--check", action="store_true", help="fail below the recorded baseline")
     args = parser.parse_args()
+    baseline = json.loads(BASELINE.read_text())
+    if args.check and args.model != baseline["model"]:
+        sys.exit(f"baseline is for {baseline['model']}, not {args.model}")
 
     from sentence_transformers import SentenceTransformer
 
@@ -99,6 +118,10 @@ def main() -> None:
             r = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": args.model, **r}
             f.write(json.dumps(r) + "\n")
     print(report(rows, args.model))
+    if args.check:
+        ok, message = check(rows, baseline)
+        print(f"\n**{message}**")
+        sys.exit(0 if ok else 1)
 
 
 if __name__ == "__main__":
